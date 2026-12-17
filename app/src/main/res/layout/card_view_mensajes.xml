@@ -6,12 +6,13 @@
     android:orientation="vertical"
     android:padding="10dp"
     cardview:cardBackgroundColor="#00FFFFFF"
-    cardview:cardCornerRadius="10dp"> <!-- Afegit marge inferior -->
+    cardview:cardCornerRadius="12dp"
+    cardview:cardElevation="2dp"> <!-- Afegit marge inferior -->
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#BCBCBC">
+        android:background="#FFFFFF">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,6 +30,8 @@
                 android:layout_margin="7dp"
                 android:text="Hola bienvenido"
                 android:textAlignment="textStart"
+                android:textColor="#1F1B2D"
+                android:textSize="16sp"
                 android:visibility="visible" />
 
             <ImageView
@@ -44,6 +47,7 @@
                 android:layout_margin="7dp"
                 android:text="00:00"
                 android:textAlignment="textEnd"
+                android:textColor="#6B6580"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>

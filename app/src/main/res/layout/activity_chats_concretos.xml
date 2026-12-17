@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#96A09F9F"
+    android:background="#F4F0FA"
     android:orientation="vertical"
     android:padding="5dp">
 
@@ -33,17 +33,17 @@
             android:background="@android:color/transparent"
             android:contentDescription="Menú"
             android:scaleType="centerInside"
-            android:tint="#432871"
-            app:srcCompat="@drawable/puntos_toolbar" />
+            app:srcCompat="@drawable/puntos_toolbar"
+            app:tint="#432871" />
 
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="72dp"
         android:background="@drawable/rounded_background_personality"
-        android:orientation="horizontal"
-        android:paddingBottom="15dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/profile_image_2"
@@ -119,7 +119,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Escribe un mensaje" />
+            android:hint="Escribe un mensaje"
+            android:textColor="#1F1B2D"
+            android:textColorHint="#6B6580" />
 
         <ImageButton
             android:id="@+id/send_button"
