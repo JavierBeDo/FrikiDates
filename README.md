@@ -1,6 +1,6 @@
 # FrikiDates
 
-App Android de citas para frikis. Proyecto de fin de curso del Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM), hecha con Kotlin y Firebase.
+App Android de citas para frikis. Proyecto de fin de curso del Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM), desarrollado en equipo con un compañero de clase, con Kotlin y Firebase.
 
 <table>
   <tr>
@@ -58,8 +58,9 @@ app/src/main/java/com/example/frikidates/
 - **Estado en línea.** El código para registrar la presencia existe, pero todavía no se ejecuta por un error en `BaseActivity`.
 - **Notificaciones push.** La app recibe y muestra las notificaciones, pero el código que las envía no está en este repositorio.
 
-## Autor
+## Autores
 
-Javier Beltrán Domínguez
+Proyecto realizado en equipo durante el Grado Superior en DAM:
 
-[GitHub](https://github.com/JavierBeDo) · [LinkedIn](https://www.linkedin.com/in/javier-beltr%C3%A1n-dom%C3%ADnguez-22a253258/) · [Portfolio](https://javierbedo.github.io)
+- **Javier Beltrán Domínguez** — [GitHub](https://github.com/JavierBeDo) · [LinkedIn](https://www.linkedin.com/in/javier-beltr%C3%A1n-dom%C3%ADnguez-22a253258/) · [Portfolio](https://javierbedo.github.io)
+- **Sergi Fernández Fernández** — [GitHub](https://github.com/SergiFD) · [LinkedIn](https://www.linkedin.com/in/sergi-fern%C3%A1ndez91/)
