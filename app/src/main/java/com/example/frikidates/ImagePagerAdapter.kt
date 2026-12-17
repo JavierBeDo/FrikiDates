@@ -29,7 +29,7 @@ class ImagePagerAdapter(
     }
 
     override fun onBindViewHolder(holder: ImageViewHolder, position: Int) {
-        holder.imageView.scaleType = ImageView.ScaleType.FIT_CENTER
+        holder.imageView.scaleType = ImageView.ScaleType.CENTER_CROP
         if (imageUrls.isNotEmpty()) {
             val imageUrl = imageUrls[position]
             Glide.with(context)
@@ -38,7 +38,7 @@ class ImagePagerAdapter(
                     RequestOptions()
                         .placeholder(R.drawable.placeholder_image)
                         .error(R.drawable.error_image)
-                        .fitCenter()
+                        .centerCrop()
                 )
                 .listener(object : RequestListener<android.graphics.drawable.Drawable> {
                     override fun onLoadFailed(

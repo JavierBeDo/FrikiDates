@@ -6,12 +6,14 @@
     android:layout_gravity="center"
     android:layout_margin="16dp"
     android:background="@android:color/transparent"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="20dp"
     app:cardElevation="4dp">
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@drawable/card_clip"
+        android:clipToOutline="true">
 
         <!-- ViewPager2 que mostrará varias imágenes -->
         <androidx.viewpager2.widget.ViewPager2
@@ -19,13 +21,13 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <!-- Indicadores de imagen -->
+        <!-- Indicadores de imagen (arriba, para no tapar la información) -->
         <me.relex.circleindicator.CircleIndicator3
             android:id="@+id/image_indicator"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|center"
-            android:layout_marginBottom="16dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="12dp"
             app:ci_drawable="@color/purple_indicator"
             app:ci_drawable_unselected="@color/purple_indicator_unselected" />
 
@@ -55,63 +57,87 @@
             android:visibility="gone"
             app:tint="?attr/colorOnSurface" />
 
-
-        <!-- Tarjeta flotante con la info -->
+        <!-- Información sobre la foto, con degradado oscuro para que se lea -->
         <LinearLayout
             android:id="@+id/card_info_container"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="12dp"
-            android:background="@drawable/info_profile_card"
-            android:elevation="6dp"
-            android:orientation="vertical"
-            android:padding="12dp">
+            android:layout_gravity="bottom"
+            android:background="@drawable/scrim_bottom"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="56dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="16dp">
 
-            <TextView
-                android:id="@+id/name_text"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Nombre"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/age_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Edad" />
+                <TextView
+                    android:id="@+id/name_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nombre"
+                    android:textColor="#FFFFFF"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/gender_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Género" />
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/location_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Ubicación" />
+                    <TextView
+                        android:id="@+id/age_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Edad"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp" />
 
-            <TextView
-                android:id="@+id/compatibility_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:paddingTop="4dp"
-                android:text="Compatibilidad"
-                android:textColor="@android:color/holo_red_dark"
-                android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/gender_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:text="Género"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/location_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ubicación"
+                    android:textColor="#E8E0F5"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/compatibility_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/pill_white"
+                    android:text="Compatibilidad"
+                    android:textColor="@android:color/holo_red_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <ImageButton
                 android:id="@+id/btn_more_info"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="end"
-                android:layout_marginTop="8dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="bottom"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Ver más información"
                 android:src="@android:drawable/ic_input_add"
-                app:tint="@android:color/holo_red_dark" />
+                app:tint="#FFFFFF" />
         </LinearLayout>
     </FrameLayout>
 </androidx.cardview.widget.CardView>
