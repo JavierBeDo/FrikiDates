@@ -346,7 +346,8 @@ object FirebaseRepository {
                     val matchedUserId = doc.getString("matchedUserId")
                     val currentUserIdInMatch = doc.getString("currentUserId")
                     if (matchedUserId != null && currentUserIdInMatch != null) {
-                        val otherUserId = if (currentUserId == currentUserIdInMatch) matchedUserId else currentUserIdInMatch
+                        val otherUserId = (if (currentUserId == currentUserIdInMatch) matchedUserId else currentUserIdInMatch)
+                            .removePrefix("profile_")
                         onSuccess("profile_$otherUserId")
                     } else {
                         onFailure(Exception(context.getString(R.string.error_matched_user_id_not_found)))
